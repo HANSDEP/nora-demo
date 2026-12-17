@@ -67,6 +67,24 @@ li .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--acc);pad
 .next div{padding:13px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
 .next span{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--acc);margin-right:10px}
 footer{padding:22px 0 90px}
+.bgw{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.bgc{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.bgt{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.bgt .clk{font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:500;color:var(--acc)}
+.bgt .frq{font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.bgc h4{margin:0 0 3px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.bgc ol{margin:6px 0 12px}
+.bgc ol li{grid-template-columns:18px 1fr;padding:6px 0;font-size:13.5px;line-height:1.4}
+.bgc ol li span{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--acc)}
+.bgr{border-left:2px solid var(--acc);padding:2px 0 2px 10px;font-size:13px;line-height:1.45;color:#3d3c38;margin-top:auto}
+.bgr b{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:2px}
+.bgb{margin-top:12px;align-self:flex-start;font:inherit;font-size:13px;border:1px solid #5b5fc7;color:#5b5fc7;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer}
+.bgb:hover{background:#5b5fc7;color:#fff}
+.bgnote{margin:18px 0 0;font-size:14px;color:#3d3c38;max-width:760px;line-height:1.5}
+.tc-auto{display:inline-block;font-size:10.5px;border:1px solid #c7c7c7;border-radius:3px;padding:0 4px;margin-left:6px;color:#616161}
+@media (max-width:1080px){.bgw{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.bgw{grid-template-columns:1fr}}
+
 /* process */
 .proc{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 18px;position:relative}
 .step{position:relative}
@@ -186,6 +204,12 @@ body.teams .btn.tm{background:#fff;color:#5b5fc7}body.teams .btn.tm svg{stroke:#
     <div class="sec-h"><h2>Waar Nora meewerkt</h2><span class="mono">de maand van een klantadministratie · klik op een nummer</span></div>
     <div class="proc" id="proc"></div>
     <div class="legend mono"><span><i style="width:14px;height:2px;background:var(--acc);display:inline-block"></i>Nora helpt</span><span><i style="width:16px;height:12px;border:1px dashed var(--mut);border-radius:9px;display:inline-block"></i>volgende stap</span><span>01–12 = vragen hieronder</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Op de achtergrond</h2><span class="mono">draait vanzelf op een schema · niemand hoeft iets te vragen</span></div>
+    <div class="bgw" id="bgw"></div>
+    <p class="bgnote">Deze vier flows staan echt in Neople Studio, met een vast schema. Ze gebruiken dezelfde systemen en werkafspraken als Nora in de chat, en dezelfde grenzen: alles als concept, niets definitief, en wat ze vonden staat 's ochtends in Teams.</p>
   </section>
 
   <section class="sec">
@@ -342,6 +366,26 @@ body.teams .btn.tm{background:#fff;color:#5b5fc7}body.teams .btn.tm svg{stroke:#
       .catch(function(){ addMsg(false,'Nora is nu niet bereikbaar. Ververs de pagina en probeer het opnieuw.'); });
     document.getElementById('tcf').onsubmit=function(ev){ ev.preventDefault(); var i=document.getElementById('tci'); send(i.value.trim()); i.value=''; };
   }
+
+  /* ---------- op de achtergrond ---------- */
+  var AUTO=[{"t": "02:00", "f": "elke werkdag", "n": "Nachtrun bank", "ic": "bank", "sys": "Exact bank · boekhistorie · werkafspraken", "steps": ["Haalt de nieuwe bankmutaties op", "Boekt wat onderbouwd is als concept", "Zet de vragen aan de klant klaar"], "res": "9 boekingen in concept voor Studio Lumen, 2 vragen aan Sandra", "aan": "aan Mirjam", "msg": "9 boekingen staan als concept klaar voor Studio Lumen (1107), concept CONC-3210.\n- Mutatie 7, € 229,90 bij Fotohandel Kamerahuis: wil je Sandra vragen een kopiefactuur bij de winkel op te vragen? Ze meldt dat de bon kwijt is.\n- Mutatie 11, € 150,00 van Tikkie J. de Vries: kun je vragen waar deze betaling voor is?\nBank loopt ook achter bij: Bakkerij Verhoeven 23 mutaties, Van Dijk Installatietechniek 4, Klusbedrijf Eemland 18, Bureau Vos Communicatie 64, Café Brasserie De Kade 141, Fysiotherapie Gooi 2."}, {"t": "06:00", "f": "elke werkdag", "n": "Periodebewaking", "ic": "lock", "sys": "Grootboek × verstuurde rapportages", "steps": ["Vergelijkt verstuurde rapportages met Exact", "Zoekt boekingen in gerapporteerde periodes", "Waarschuwt met het effect op resultaat en BTW"], "res": "Q3 van Bakkerij Verhoeven klopt niet meer: − € 3.597,17", "aan": "aan Mirjam", "msg": "Bakkerij Verhoeven B.V., Q3 2026: de rapportage klopt niet meer door boekingen na verzending.\n- MEM-0311, ingevoerd 22-10-2026, € 1.250,00: correctie afschrijving nieuwe oven (in gebruik sinds juli)\n- INK-26-1187, ingevoerd 03-11-2026, € 2.178,00: Sligro factuur 8812-4471 (grondstoffen, BTW 9%)\n- MEM-0318, ingevoerd 12-11-2026, € 349,00: vraagpost 15-08 BOL.COM opgehelderd, printer kantoor\nResultaat t/m Q3: in rapportage € 57.548,50, nu in Exact € 53.951,33, verschil − € 3.597,17. Periode Q3 is niet vergrendeld.\nDe Sligro-boeking voegt € 179,83 voorbelasting toe aan de al ingediende Q3-aangifte. Volgens de werkafspraak nemen we een correctie tot € 1.000 mee in de eerstvolgende aangifte, dus Q4.\nVergrendel Q3 in Exact en maak een bijgewerkte rapportage."}, {"t": "07:30", "f": "elke werkdag", "n": "Dagstart", "ic": "sun", "sys": "Planning · werkvoorraad · mailbox", "steps": ["Leest planning, deadlines en open mail", "Schrijft iedere collega een eigen dagstart", "Biedt aan wat ze kan klaarzetten"], "res": "4 berichten: Mirjam, Daan, Petra en Wilfried", "aan": "aan Mirjam", "msg": "Goedemorgen Mirjam\n- Vandaag: 09:30 belafspraak Sandra Lammers, middag bank december Bakkerij Verhoeven.\n- Deze week: Rob wacht op de Q3-cijfers. Eerst de periodecontrole Q3 na de late boekingen. Deadline 31-12: aangifte november Klusbedrijf Eemland.\n- Open mail: Sandra (Studio Lumen, laptop, lens en privé) en Rob (Q3-cijfers).\n- Zeg het als ik de Q3-correcties of klantstukken moet klaarzetten."}, {"t": "elk ½ uur", "f": "kantooruren", "n": "Mailbox sorteren", "ic": "mail", "sys": "info@ · werkvoorraad · werkafspraken", "steps": ["Koppelt elke mail aan klant en collega", "Zet een conceptantwoord klaar waar het kan", "Meldt wat eerst gecontroleerd moet worden"], "res": "5 mails gesorteerd, 2 concepten klaar", "aan": "kanaal Kantoor", "msg": "5 mails gesorteerd, 2 concepten staan klaar.\n- Van Dijk Installatietechniek: vraag over aangifte november en de Klimaatgroep-factuur, Daan. Eerst de BTW op die factuur en de aangifte controleren, daarna ter goedkeuring sturen.\n- Bakkerij Verhoeven: vraagt de Q3-cijfers voor de bank, Mirjam. Eerst de periode en 3 nagekomen boekingen controleren en een actuele rapportage maken.\n- Café Brasserie De Kade: bankkoppeling verlopen, Petra. Concept klaar, de klant moet de koppeling in Exact vernieuwen.\n- Studio Lumen: laptopfactuur, kwijtgeraakte lensbon en privéopname, Mirjam. Concept klaar.\n- Bureau Vos Communicatie: belooft de bonnen deze week te uploaden, Daan. Geen antwoord nodig."}];
+  var BI={
+    bank:'<path d="M7 15l13-7 13 7z"/><path d="M10 18v10M16 18v10M24 18v10M30 18v10"/><path d="M7 31h26"/><circle cx="31" cy="9" r="3.5" class="f"/>',
+    lock:'<rect x="10" y="18" width="20" height="15" rx="2"/><path d="M14 18v-4a6 6 0 0 1 12 0v4"/><circle cx="20" cy="25" r="2" class="f"/>',
+    sun:'<circle cx="20" cy="20" r="6"/><path d="M20 6v4M20 30v4M6 20h4M30 20h4M10 10l3 3M27 27l3 3M30 10l-3 3M13 27l-3 3"/>',
+    mail:'<path d="M8 11h24v18H8z"/><path d="M8 11l12 9 12-9"/><circle cx="31" cy="11" r="3.5" class="f"/>'
+  };
+  document.getElementById('bgw').innerHTML=AUTO.map(function(a,i){
+    return '<div class="bgc"><div class="bgt"><span class="clk">'+a.t+'</span><span class="frq">'+a.f+'</span></div><svg viewBox="0 0 40 40" class="si">'+BI[a.ic]+'</svg><h4>'+a.n+'</h4><div class="sys">'+a.sys+'</div><ol>'+
+      a.steps.map(function(x,j){return '<li><span>'+(j+1)+'</span>'+x+'</li>';}).join('')+'</ol><div class="bgr"><b>Laatste run</b>'+a.res+'</div><button class="bgb" data-auto="'+i+'">Bekijk bericht in Teams</button></div>';
+  }).join('');
+  document.addEventListener('click',function(ev){ var b=ev.target.closest('.bgb'); if(!b) return; var a=AUTO[+b.getAttribute('data-auto')];
+    setTeams(true); addAuto(a,0); });
+  function addAuto(a,n){ var log=document.getElementById('tclog'); if((!conv||!log)&&n<12){ return setTimeout(function(){ addAuto(a,n+1); },300); } if(!log) return;
+    var d=new Date(), t=a.t.indexOf(':')>0?a.t:(('0'+d.getHours()).slice(-2)+':'+(d.getMinutes()<30?'00':'30'));
+    var r=document.createElement('div'); r.className='tc-row';
+    r.innerHTML='<img src="nora.png" alt=""><div><div class="tc-meta"><b>Nora</b>'+t+'<span class="tc-auto">automatisch · '+a.n+' · '+a.aan+'</span></div><div class="tc-b">'+md(a.msg)+'</div></div>';
+    log.appendChild(r); log.scrollTop=log.scrollHeight; }
   document.addEventListener('click',function(ev){ var b=ev.target.closest('.q'); if(!b) return;
     var q=b.getAttribute('data-q');
     setTeams(true); if(conv) send(q); else pending.push(q); });
