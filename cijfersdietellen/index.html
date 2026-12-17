@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nora · Cijfers die Tellen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f4ef;--ink:#121212;--mut:#8a877e;--line:#dcd9cf;--acc:#B61A8B;--teal:#00A0B0;--lime:#C1D82E;--grey:#BABCBE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc((100vw - 64px)/6) 100%;background-position:32px 0;opacity:.45}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+header{display:flex;align-items:center;gap:22px;height:72px;border-bottom:1px solid var(--line)}
+header img{height:40px}
+header .mono b{color:var(--ink);font-weight:500}
+header .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:500;padding:11px 18px;cursor:pointer;transition:.15s}
+.btn:hover{background:#000}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+/* hero */
+.hero{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:end;padding:40px 0 30px;border-bottom:1px solid var(--line)}
+.who{display:grid;grid-template-columns:190px 1fr;align-items:end;gap:8px}
+.nora{position:relative;height:350px}
+.nora img{position:absolute;bottom:14px;left:0;height:340px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.12))}
+.nora:after{content:"";position:absolute;left:8px;right:22px;bottom:6px;height:16px;border-radius:50%;border:1px solid var(--ink);opacity:.25}
+.nora .tag{position:absolute;top:58px;right:-6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 8px;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nora .tag i{width:7px;height:7px;border-radius:50%;background:#2ecc71}
+h1{font-size:64px;line-height:.95;margin:0 0 10px;font-weight:600;letter-spacing:-.045em}
+.lead{margin:0 0 22px;color:#4b4a45;font-size:16px}
+.acts{display:flex;flex-direction:column;gap:9px;align-items:flex-start;margin-bottom:16px}
+.stage{display:grid;grid-template-columns:1fr 190px;gap:18px;align-items:center}
+.draw{width:100%;height:auto;display:block}
+.draw .b{fill:#fff;stroke:var(--ink);stroke-width:1.2}.draw .t{fill:none;stroke:var(--ink);stroke-width:.7}.draw .tl{fill:none;stroke:var(--line);stroke-width:.7}
+.draw .hl{fill:#f8e8f3}
+.draw .a{stroke:var(--acc);stroke-width:.8}.draw .dot{fill:var(--acc)}
+.draw .lbl{font-family:"JetBrains Mono",monospace;font-size:10.5px;fill:var(--ink)}
+.draw .c{font-family:"JetBrains Mono",monospace;font-size:10px;fill:var(--ink)}
+.draw .ch{font-family:"JetBrains Mono",monospace;font-size:10px;fill:var(--acc);font-weight:500}
+.draw .cap,.res .cap{font-family:"JetBrains Mono",monospace;font-size:10px;fill:var(--mut);letter-spacing:.14em}
+.res{width:100%;height:auto}
+.res .v{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--ink)}
+.res .vw{font-family:"JetBrains Mono",monospace;font-size:11px;fill:#fff}
+.res .d{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.res .ds{font-family:"JetBrains Mono",monospace;font-size:9.5px;fill:var(--ink)}
+/* sections */
+.sec{padding:36px 0;border-bottom:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec-h h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.col{background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:18px;padding:16px 16px 6px}
+.role{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:4px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.role svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.role svg .f{fill:var(--acc);stroke:var(--acc)}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:26px 1fr;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+li .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--acc);padding-top:2px}
+.q{display:block;text-align:left;background:none;border:0;padding:0;font:inherit;font-size:14.5px;line-height:1.4;color:var(--ink);cursor:pointer}
+.q:hover{color:var(--acc)}
+.q.f{font-size:13px;color:#6b6960;margin-top:6px}
+.h{display:inline-block;margin-top:7px;font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 8px;background:var(--paper)}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+.next div{padding:13px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.next span{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--acc);margin-right:10px}
+footer{padding:22px 0 90px}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 18px;position:relative}
+.step{position:relative}
+.sn{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sn span{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--acc)}
+.sn i{flex:1;height:1px;background:var(--ink);position:relative}
+.sn i:after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--ink);border-top:3.5px solid transparent;border-bottom:3.5px solid transparent}
+.step:nth-child(5n) .sn i:after{display:none}
+.si{width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;margin-bottom:6px}
+.step h4{margin:0 0 3px;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.sys{font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:10px}
+.em{border-left:2px solid var(--acc);padding:2px 0 2px 10px;font-size:13px;color:#3d3c38;line-height:1.45}
+.em b{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:2px}
+.chips{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.chip.q{display:inline-block;width:auto;font-family:"JetBrains Mono",monospace;font-size:10.5px;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:2px 8px;background:#fff}
+.chip.q:hover{background:var(--acc);color:#fff}
+.soon{display:block;width:max-content;margin-top:7px;font-family:"JetBrains Mono",monospace;font-size:10px;text-transform:uppercase;border:1px dashed var(--mut);color:var(--mut);border-radius:99px;padding:2px 8px}
+.legend{display:flex;gap:18px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:7px}
+/* teams sidebar */
+#side{display:none}
+body.teams .wrap{margin-right:440px;margin-left:auto}
+body.teams #side{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:420px;z-index:4;border-left:1px solid #e0e0e0;background:#f5f5f5;font-family:"Segoe UI",Inter,system-ui,sans-serif;box-shadow:-8px 0 30px -20px rgba(0,0,0,.25)}
+#side .tbar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:#ebebeb;border-bottom:1px solid #e0e0e0;font-size:12px;color:#424242}
+#side .tbar .ic{width:20px;height:20px;border-radius:5px;background:#5b5fc7;display:grid;place-items:center}
+#side .tbar .ic svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2}
+#side .tbar .sp{flex:1}#side .tbar .x{color:#616161;font-size:20px;line-height:1;border:0;background:none;cursor:pointer;padding:4px 6px;border-radius:4px}#side .tbar .x:hover{background:#dcdcdc}
+.btn.tm{background:#5b5fc7;color:#fff;border-color:#5b5fc7}.btn.tm:hover{background:#4f52b2}.btn.tm svg{stroke:#fff}
+body.teams .btn.tm{background:#fff;color:#5b5fc7}body.teams .btn.tm svg{stroke:#5b5fc7}
+#side .sh{display:flex;align-items:center;gap:10px;padding:12px 14px 0;background:#fff}
+#side .av{position:relative;width:34px;height:34px;flex:none}
+#side .av img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:#f8e8f3}
+#side .av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#6bb700;border:2px solid #fff}
+#side .sh b{font-size:15px;font-weight:600;color:#242424}
+#side .sh .app{font-size:9px;border:1px solid #c7c7c7;border-radius:3px;padding:0 3px;margin-left:6px;color:#616161;vertical-align:2px}
+#side .sh small{display:block;font-size:12px;color:#616161}
+#side .stabs{display:flex;gap:18px;padding:10px 14px 0 58px;background:#fff;border-bottom:1px solid #e0e0e0;font-size:13px;color:#616161}
+#side .stabs span{padding-bottom:9px}#side .stabs span.on{color:#242424;font-weight:600;box-shadow:inset 0 -2px 0 #5b5fc7}
+#side .sb{flex:1;display:flex;min-height:0}
+#side .tc-log{padding:16px 14px}#side .tc-typing{padding:0 14px 6px}#side .tc-in{margin:0 12px 14px}
+#side .tc-row img{width:28px;height:28px}#side .tc-b{font-size:13.5px}
+.tc{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+.tc-log{flex:1;overflow:auto;padding:20px 40px;display:flex;flex-direction:column;gap:14px}
+.tc-row{display:flex;gap:10px;max-width:760px}
+.tc-row img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top;background:#f8e8f3;flex:none}
+.tc-meta{font-size:12px;color:#616161;margin-bottom:3px}.tc-meta b{color:#242424;margin-right:6px}
+.tc-b{background:#fff;border-radius:6px;padding:9px 13px;font-size:14px;line-height:1.5;color:#242424;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.tc-b p{margin:0 0 7px}.tc-b p:last-child{margin:0}.tc-b ul{margin:4px 0 7px;padding-left:18px;list-style:disc}.tc-b ol{margin:4px 0 7px;padding-left:20px;list-style:decimal}.tc-b li{display:list-item;padding:2px 0;border:0;grid-template-columns:none}
+.tc-row.me{align-self:flex-end;flex-direction:row-reverse}.tc-row.me .tc-b{background:#e8ebfa}.tc-row.me .tc-meta{text-align:right}
+.tc-typing{font-size:12px;color:#616161;padding:0 40px 6px;min-height:20px}
+.tc-typing i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#5b5fc7;margin-right:3px;animation:bl 1s infinite}
+.tc-typing i:nth-child(2){animation-delay:.2s}.tc-typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.2}}
+.tc-in{display:flex;gap:8px;margin:0 40px 18px;border:1px solid #d1d1d1;border-bottom:2px solid #5b5fc7;border-radius:6px;background:#fff;padding:6px 6px 6px 12px}
+.tc-in input{flex:1;border:0;outline:0;font:inherit;font-size:14px}
+.tc-in button{border:0;background:#5b5fc7;color:#fff;border-radius:4px;padding:6px 12px;font:inherit;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){body.teams .wrap{margin-right:auto}body.teams #side{width:100%}}
+@media (max-width:1080px){.hero{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.proc{grid-template-columns:repeat(2,1fr)}.step .sn i:after{display:none}}
+@media (max-width:640px){.wrap{padding:0 16px}.cols,.next{grid-template-columns:1fr}h1{font-size:50px}header .mono{display:none}body:before{display:none}.who{grid-template-columns:150px 1fr}.nora{height:280px}.nora img{height:270px}.stage{grid-template-columns:1fr}.res{width:220px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="cdt-logo.png" alt="Cijfers die Tellen">
+    <span class="mono"><b>Kantoor</b> / Nora</span>
+    <span class="sp"></span>
+    <button class="btn tm" data-teams><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Open Nora in Teams</span></button>
+  </header>
+
+  <section class="hero">
+    <div class="who">
+      <div class="nora"><img src="nora.png" alt="Nora"><span class="tag"><i></i>online</span></div>
+      <div>
+        <h1>Nora</h1>
+        <p class="lead">De digitale collega van Cijfers die Tellen. Ze controleert, zoekt uit en zet klaar. Jij beslist.</p>
+        <div class="acts">
+          <button class="btn tm" data-teams><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Open Nora in Teams</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 650 296" class="draw" aria-label="Periodebalans Q3 met verschillen ten opzichte van de rapportage">
+        <rect x="6" y="20" width="420" height="240" class="b"/>
+        <text x="18" y="39" class="cap">PERIODEBALANS Q3 2026 · BAKKERIJ VERHOEVEN B.V.</text>
+        <line x1="6" y1="48" x2="426" y2="48" class="t"/>
+        <text x="18" y="64" class="cap">REK</text><text x="54" y="64" class="cap">OMSCHRIJVING</text>
+        <text x="320" y="64" class="cap" text-anchor="end">RAPPORT 14-10</text><text x="414" y="64" class="cap" text-anchor="end">EXACT NU</text>
+        <line x1="6" y1="72" x2="426" y2="72" class="t"/>
+        <g id="rows"></g>
+        <line x1="6" y1="236" x2="426" y2="236" class="t"/>
+        <text x="18" y="252" class="lbl">Resultaat t/m Q3</text>
+        <text x="320" y="252" class="lbl" text-anchor="end">57.548,50</text>
+        <text x="414" y="252" class="ch" text-anchor="end">53.951,33</text>
+        <g id="notes"></g>
+        <text x="216" y="288" class="cap" text-anchor="middle">1042 · 3 BOEKINGEN NA DE RAPPORTAGE · DEMO-DATA</text>
+      </svg>
+      <svg viewBox="0 0 250 200" class="res" aria-label="Resultaat tot en met Q3: rapportage tegenover Exact nu">
+        <text x="0" y="10" class="cap">RESULTAAT T/M Q3</text>
+        <text x="0" y="36" class="cap">RAPPORTAGE 14-10</text>
+        <rect x="0" y="43" width="240" height="26" rx="5" fill="#BABCBE"/>
+        <text x="10" y="60" class="v">€ 57.548,50</text>
+        <text x="0" y="92" class="cap">EXACT NU</text>
+        <rect x="0" y="99" width="225" height="26" rx="5" fill="#B61A8B"/>
+        <text x="10" y="116" class="vw">€ 53.951,33</text>
+        <rect x="0" y="142" width="240" height="50" rx="7" fill="#C1D82E"/>
+        <text x="12" y="164" class="d">− € 3.597,17</text>
+        <text x="12" y="181" class="ds">3 boekingen na de export</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Waar Nora meewerkt</h2><span class="mono">de maand van een klantadministratie · klik op een nummer</span></div>
+    <div class="proc" id="proc"></div>
+    <div class="legend mono"><span><i style="width:14px;height:2px;background:var(--acc);display:inline-block"></i>Nora helpt</span><span><i style="width:16px;height:12px;border:1px dashed var(--mut);border-radius:9px;display:inline-block"></i>volgende stap</span><span>01–12 = vragen hieronder</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Probeer</h2><span class="mono">12 vragen · klik = vraag stellen in Teams</span></div>
+    <div class="cols" id="cols"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>Kleine taken, duidelijke grenzen</h2><span class="mono">zo werkt Nora</span></div>
+    <div class="next" id="next"></div>
+  </section>
+
+  <footer class="mono">Cijfers die Tellen × Neople · demo · alle klanten, namen en bedragen zijn verzonnen</footer>
+</div>
+<aside id="side">
+  <div class="tbar"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>Teams · app in de zijbalk<span class="sp"></span><button class="x" id="sidex" title="Sluiten" aria-label="Teams sluiten">×</button></div>
+  <div class="sh"><span class="av"><img src="nora.png" alt=""></span><div style="flex:1"><b>Nora<span class="app">App</span></b><small>Digitale collega · Cijfers die Tellen</small></div></div>
+  <div class="stabs"><span class="on">Chat</span><span>Klanten</span><span>Planning</span></div>
+  <div id="sidebody" class="sb"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script>
+{
+  var KEY='wk_DOq81R_A5UYtFy18TkTufN', O='https://chat.endpoints.neople-chat.cloud.goog';
+
+  /* ---------- tekening: periodebalans ---------- */
+  var ROWS=[
+    ['0210','Cum. afschr. inventaris','-41.200,00','-42.450,00',1],
+    ['1100','Kas','640,00','640,00',0],
+    ['1300','Debiteuren','17.162,50','17.162,50',0],
+    ['1520','Voorbelasting','3.104,55','3.284,38',1],
+    ['1600','Crediteuren','-9.876,30','-12.054,30',1],
+    ['2300','Tussenrek. vraagposten','835,40','486,40',1],
+    ['4410','Afschrijving inventaris','11.250,00','12.500,00',1],
+    ['7000','Inkoop grondstoffen','148.226,40','150.224,57',1]
+  ];
+  var y0=90, dy=19.5, g='';
+  ROWS.forEach(function(r,i){ var y=y0+i*dy;
+    if(r[4]) g+='<rect x="7" y="'+(y-13)+'" width="418" height="18" class="hl"/>';
+    g+='<text x="18" y="'+y+'" class="c">'+r[0]+'</text><text x="54" y="'+y+'" class="c">'+r[1]+'</text>'+
+       '<text x="320" y="'+y+'" class="c" text-anchor="end">'+r[2]+'</text><text x="414" y="'+y+'" class="'+(r[4]?'ch':'c')+'" text-anchor="end">'+r[3]+'</text>'; });
+  document.getElementById('rows').innerHTML=g;
+  var NOTES=[[1,'kas −84,20 op 21-08'],[2,'OP-lijst 18.412,50'],[3,'+179,83 na BTW-aangifte'],[6,'MEM-0311 · ingevoerd 22-10'],[7,'INK-26-1187 · ingevoerd 03-11']];
+  var n='';
+  NOTES.forEach(function(t){ var y=y0+t[0]*dy-4;
+    n+='<line x1="426" y1="'+y+'" x2="448" y2="'+y+'" class="a"/><circle cx="426" cy="'+y+'" r="3.5" class="dot"/><text x="454" y="'+(y+4)+'" class="lbl">'+t[1]+'</text>'; });
+  document.getElementById('notes').innerHTML=n;
+
+  /* ---------- vragen ---------- */
+  var Q={
+    1:['Wat staat er vandaag voor Mirjam?'],
+    2:['Welke bankmutaties van Studio Lumen staan nog open? Doe een boekvoorstel','Boek ze maar in concept'],
+    3:['Sandra is de bon van haar lens kwijt. Hoe boeken we dat?'],
+    4:['Doe de periodecontrole Q3 van Bakkerij Verhoeven','Zet de mail aan Rob maar klaar'],
+    5:['Sluit de debiteuren van Bakkerij Verhoeven aan','Zet de correctie maar klaar'],
+    6:['Klopt de BTW-aangifte van november van Van Dijk Installatietechniek?','Zet de mail aan Marieke maar klaar'],
+    7:['Wat staat er in de mailbox?'],
+    8:['Rob Verhoeven wil de Q3-cijfers naar de bank sturen. Kan dat?'],
+    9:['Welke vraagposten staan open bij Bakkerij Verhoeven? Zet een mail aan Rob klaar'],
+    10:['Welke klanten lopen achter met de boekhouding?'],
+    11:['Welke BTW-aangiftes moeten deze maand nog de deur uit?'],
+    12:['Herinner me vrijdag aan de vraagposten van Bakkerij Verhoeven']
+  };
+  var TAG={1:'dagstart',2:'bank · boekvoorstel',3:'werkafspraak',4:'grootboek × periodebalans',5:'OP-lijst',6:'verleggingsregeling',7:'5 berichten',8:'klantvraag',9:'vraagpostenlijst',10:'achterstanden',11:'deadlines',12:'opvolging'};
+  var ICON={
+    boek:'<rect x="10" y="7" width="20" height="26" rx="3"/><rect x="13" y="10" width="14" height="6" class="f"/><path d="M14 21h2M19 21h2M24 21h2M14 26h2M19 26h2M24 26h2"/>',
+    ctrl:'<circle cx="17" cy="17" r="9"/><path d="M23.5 23.5l8 8"/><path d="M13 17l3 3 5-6" class="f" style="fill:none"/>',
+    mail:'<path d="M7 11h26v18H7z"/><path d="M7 11l13 10 13-10"/><circle cx="31" cy="11" r="3.5" class="f"/>',
+    mgmt:'<path d="M7 32h26"/><rect x="10" y="20" width="5" height="12"/><rect x="18" y="14" width="5" height="18"/><rect x="26" y="9" width="5" height="23" class="f"/>'
+  };
+  var COLS=[['Boekhouder','boek',[1,2,3]],['Controle','ctrl',[4,5,6]],['Klantcontact','mail',[7,8,9]],['Eigenaar','mgmt',[10,11,12]]];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function nn(i){return (i<10?'0':'')+i;}
+  document.getElementById('cols').innerHTML=COLS.map(function(c){
+    return '<div class="col"><div class="role"><svg viewBox="0 0 40 40">'+ICON[c[1]]+'</svg><span>'+c[0]+'</span></div><ol>'+
+      c[2].map(function(i){ var q=Q[i];
+        return '<li><span class="n">'+nn(i)+'</span><div><button class="q" data-q="'+esc(q[0])+'">'+esc(q[0])+'</button>'+
+          (q[1]?'<button class="q f" data-q="'+esc(q[1])+'">↳ '+esc(q[1])+'</button>':'')+'<span class="h">'+TAG[i]+'</span></div></li>'; }).join('')+'</ol></div>';
+  }).join('');
+
+  /* ---------- proces ---------- */
+  var SI={
+    mail:'<path d="M8 11h24v18H8z"/><path d="M8 11l12 9 12-9"/>',
+    bank:'<path d="M7 15l13-7 13 7z"/><path d="M10 18v10M16 18v10M24 18v10M30 18v10"/><path d="M7 31h26"/>',
+    vraag:'<circle cx="20" cy="20" r="12"/><path d="M16.5 16.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v1"/><path d="M20 26.5v.5"/>',
+    balans:'<rect x="8" y="9" width="24" height="23"/><path d="M8 15h24M20 9v23"/><path d="M11 21h6M23 21h6M11 26h6M23 26h6"/>',
+    weeg:'<path d="M20 8v24M12 32h16M8 13h24"/><path d="M8 13l-4 8h8zM32 13l-4 8h8z"/>',
+    btw:'<path d="M11 7h18v26l-3-2-3 2-3-2-3 2-3-2-3 2z"/><path d="M15 14h10M15 19h10M15 24h6"/>',
+    rapp:'<path d="M9 32h22"/><rect x="11" y="20" width="4" height="12"/><rect x="18" y="14" width="4" height="18"/><rect x="25" y="9" width="4" height="23"/>',
+    plan:'<rect x="8" y="10" width="24" height="22"/><path d="M8 16h24M14 7v6M26 7v6"/>',
+    loon:'<circle cx="20" cy="14" r="5"/><path d="M10 32c0-6 4.5-9 10-9s10 3 10 9"/>',
+    jaar:'<path d="M10 8h17l4 4v20H10z"/><path d="M14 17h13M14 22h13M14 27h8"/>'
+  };
+  var PROC=[
+    ['mail','Stukken en mail','Mailbox · Exact Scan','Mailbox doorlopen, klantvragen beantwoorden',[7,8]],
+    ['bank','Bank verwerken','Exact Online · bank','Boekvoorstel op basis van historie en afspraken',[2,3]],
+    ['vraag','Vraagposten','2300 · mail','Lijst en mail aan de klant, opvolgen',[9,12]],
+    ['balans','Periodecontrole','Grootboek × periodebalans','Elk verschil verklaard tot op de boeking',[4]],
+    ['weeg','Subadministraties','Debiteuren · kas','Aansluiten en correctie klaarzetten',[5]],
+    ['btw','BTW-aangifte','Exact · aangifte','Rubrieken en BTW-codes controleren',[6]],
+    ['rapp','Rapportage klant','Kwartaalrapport','Bewaken dat de cijfers actueel zijn',[8,4]],
+    ['plan','Werkvoorraad','Planning · deadlines','Dagstart, achterstanden en deadlines',[1,10,11]],
+    ['loon','Loonjournaal','Loonadministratie','Journaalpost aansluiten op het grootboek',null],
+    ['jaar','Jaarwerk','Jaarrekening · aangiftes','Dossier en aansluitingen voorbereiden',null]
+  ];
+  document.getElementById('proc').innerHTML=PROC.map(function(p,i){
+    return '<div class="step"><div class="sn"><span>'+nn(i+1)+'</span><i></i></div><svg viewBox="0 0 40 40" class="si">'+SI[p[0]]+'</svg><h4>'+p[1]+'</h4><div class="sys">'+p[2]+'</div><div class="em"><b>Nora</b>'+p[3]+
+      (p[4]?'<div class="chips">'+p[4].map(function(k){return '<button class="q chip" data-q="'+esc(Q[k][0])+'" title="'+esc(Q[k][0])+'">'+nn(k)+'</button>';}).join('')+'</div>':'<span class="soon">volgende stap</span>')+'</div></div>';
+  }).join('');
+
+  /* ---------- zo werkt Nora ---------- */
+  var NEXT=[
+    'Elke taak is een eigen, kleine procedure met een vaste scope. Je leest precies wat Nora doet.',
+    'Ze kijkt in Exact Online, de mailbox, de werkvoorraad en jullie werkafspraken. Niet daarbuiten.',
+    'Ze boekt niets definitief en verstuurt niets. Boekingen en mails staan als concept klaar.',
+    'Bij elke controle zegt ze waar ze naar keek, en elk verschil wijst ze aan in een boeking.',
+    'Jullie werkafspraken uit OneNote zijn haar regels. Verandert een afspraak, dan werkt Nora mee.',
+    'Ze zit in Teams, waar het team al werkt. Stap voor stap uitbreiden, taak voor taak.'
+  ];
+  document.getElementById('next').innerHTML=NEXT.map(function(t,i){return '<div><span>'+nn(i+1)+'</span>'+t+'</div>';}).join('');
+
+  /* ---------- Teams-zijbalk en chat ---------- */
+  var toast=document.getElementById('toast'), tmr;
+  function show(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(tmr); tmr=setTimeout(function(){ toast.classList.remove('show'); },2600); }
+  var started=false, pending=[];
+  function setTeams(on){ document.body.classList.toggle('teams',on);
+    document.querySelectorAll('[data-teams] span').forEach(function(x){ x.textContent=on?'Sluit Teams':'Open Nora in Teams'; });
+    if(on&&!started){ started=true; nativeChat(document.getElementById('sidebody'),'Typ een bericht'); }
+    if(on) setTimeout(function(){ var i=document.getElementById('tci'); if(i) i.focus(); },50); }
+  document.querySelectorAll('[data-teams]').forEach(function(b){ b.onclick=function(){ setTeams(!document.body.classList.contains('teams')); }; });
+  document.getElementById('sidex').onclick=function(){ setTeams(false); };
+  var qv=new URLSearchParams(location.search).get('view'); if(qv==='teams') setTeams(true);
+  function md(s){ var out=[], list=null; esc(s).split(/\n/).forEach(function(l){ l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+      var m=l.match(/^\s*([-•*]|\d+[.)])\s+(.*)$/);
+      if(m){ var t=/\d/.test(m[1])?'ol':'ul'; if(list&&list.t!==t){ out.push('<'+list.t+'>'+list.join('')+'</'+list.t+'>'); list=null; } if(!list){list=[];list.t=t;} list.push('<li>'+m[2]+'</li>'); return; }
+      if(list){ out.push('<'+list.t+'>'+list.join('')+'</'+list.t+'>'); list=null; }
+      if(l.trim()) out.push('<p>'+l+'</p>'); });
+    if(list) out.push('<'+list.t+'>'+list.join('')+'</'+list.t+'>'); return out.join(''); }
+  var conv=null, tok=null, seen={}, poller=null;
+  function api(m,p,b){ return fetch(O+p,{method:m,headers:Object.assign({'content-type':'application/json'},tok?{authorization:'Bearer '+tok}:{}),body:b?JSON.stringify(b):undefined}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function hhmm(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+  function addMsg(me,text){ var log=document.getElementById('tclog'); var r=document.createElement('div'); r.className='tc-row'+(me?' me':'');
+    r.innerHTML=(me?'':'<img src="nora.png" alt="">')+'<div><div class="tc-meta">'+(me?'':'<b>Nora</b>')+hhmm()+'</div><div class="tc-b">'+md(text)+'</div></div>'; log.appendChild(r); log.scrollTop=log.scrollHeight; }
+  function typing(on){ document.getElementById('tctyp').innerHTML=on?'<i></i><i></i><i></i> Nora is aan het typen…':''; }
+  function poll(){ api('GET','/v1/conversations/'+conv).then(function(d){ d.messages.forEach(function(m){ if(seen[m.id]) return; seen[m.id]=1;
+      if(m.sender_type==='customer'||m.sender_type==='visitor') return; if(m.body&&m.body.trim()){ addMsg(false,m.body); typing(false);} }); }).catch(function(){}); }
+  function send(q){ if(!q||!conv) return; addMsg(true,q); typing(true);
+    api('POST','/v1/conversations/'+conv+'/messages',{body:q}).then(function(m){ seen[m.id]=1; }).catch(function(){ typing(false); addMsg(false,'Er ging iets mis, probeer het nog eens.'); }); }
+  function nativeChat(body,ph){
+    body.innerHTML='<div class="tc"><div class="tc-log" id="tclog"></div><div class="tc-typing" id="tctyp"></div><form class="tc-in" id="tcf"><input id="tci" placeholder="'+ph+'" autocomplete="off"><button>Verzenden</button></form></div>';
+    api('POST','/v1/widgets/'+KEY+'/conversations',{language:'nl',page_url:location.href}).then(function(d){ conv=d.conversation.id; tok=d.visitor_token;
+        d.messages.forEach(function(m){ seen[m.id]=1; if(m.body&&m.sender_type!=='customer') addMsg(false,m.body); });
+        poller=setInterval(poll,1500); pending.splice(0).forEach(send); })
+      .catch(function(){ addMsg(false,'Nora is nu niet bereikbaar. Ververs de pagina en probeer het opnieuw.'); });
+    document.getElementById('tcf').onsubmit=function(ev){ ev.preventDefault(); var i=document.getElementById('tci'); send(i.value.trim()); i.value=''; };
+  }
+  document.addEventListener('click',function(ev){ var b=ev.target.closest('.q'); if(!b) return;
+    var q=b.getAttribute('data-q');
+    setTeams(true); if(conv) send(q); else pending.push(q); });
+}
+</script>
+</body>
+</html>
